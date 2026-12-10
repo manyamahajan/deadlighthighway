@@ -2,6 +2,8 @@
 
 A 3D driving and zombie shooter that runs in the browser. Drive through storms, shoot zombies with a turret, plow through them, and beat a boss at the end of each storm.
 
+![Title screen](docs/title-screen.png)
+
 ## Play
 
 Open `index.html` in a browser. Everything is in that one file, so no install or server is needed.

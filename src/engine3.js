@@ -307,7 +307,7 @@
       (this.titleLightningCooldown -= e),
       this.titleLightningCooldown <= 0)
     ) {
-      ((this.titleLightningCooldown = 3 + Math.random() * 3.5),
+      ((this.titleLightningCooldown = 2.2 + Math.random() * 3),
         (this.lightningFlash = 0.78));
       let e = af(
         (Math.random() - 0.5) * 42,

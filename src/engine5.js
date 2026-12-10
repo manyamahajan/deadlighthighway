@@ -331,7 +331,7 @@
           : this.preStormProgress * 0.62;
     this.stormBlend = G.damp(this.stormBlend, r, 3.2, e);
     let i = this.computeTimeOfDay(),
-      a = n ? 0 : i.night,
+      a = n ? 0.72 : i.night,
       o = DL_BIOMES[this.biomeIdx];
     ((this.nightAmt = a),
       this.biomeTerrain.lerp(this._colorA.setHex(o.terrain), Math.min(1, e * 0.8)),

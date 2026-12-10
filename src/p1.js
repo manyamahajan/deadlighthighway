@@ -15120,276 +15120,171 @@ function P({ hud: e, onResume: t, onRestart: n, onToggleMute: r, onQuality: q0 }
         })
       : null;
 }
+var DL_TITLE_CSS = `
+.dlt{position:absolute;inset:0;z-index:10;overflow:hidden;pointer-events:none;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#f1ece4}
+.dlt button{pointer-events:auto}
+.dlt-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,4,9,.9) 0%,rgba(5,4,9,.66) 32%,rgba(5,4,9,.12) 58%,rgba(5,4,9,0) 70%),linear-gradient(0deg,rgba(5,4,9,.8) 0%,rgba(5,4,9,0) 28%),linear-gradient(180deg,rgba(5,4,9,.55) 0%,rgba(5,4,9,0) 20%),radial-gradient(130% 100% at 72% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
+.dlt-rain{position:absolute;inset:-20% -10% 0 -10%;opacity:.55;background-image:repeating-linear-gradient(104deg,transparent 0 46px,rgba(190,205,255,.11) 46px 47px,transparent 47px 91px),repeating-linear-gradient(98deg,transparent 0 71px,rgba(190,205,255,.08) 71px 72px,transparent 72px 133px);background-size:100% 260px,100% 340px;animation:dltrain .55s linear infinite}
+@keyframes dltrain{to{background-position:-60px 260px,-36px 340px}}
+.dlt-night{position:absolute;inset:0;background:radial-gradient(30% 34% at 54% 68%,rgba(8,10,30,0) 0%,rgba(8,10,30,.12) 60%,rgba(8,10,30,0) 100%),radial-gradient(70% 70% at 56% 62%,rgba(10,12,34,.18) 0%,rgba(10,12,34,.5) 100%)}
+.dlt-glow{position:absolute;left:-10vw;top:22%;width:60vw;height:60vh;background:radial-gradient(closest-side,rgba(200,20,20,.22),rgba(200,20,20,0));filter:blur(10px);animation:dltpulse 5s ease-in-out infinite}
+@keyframes dltpulse{50%{opacity:.55}}
+.dlt-col{position:absolute;left:clamp(20px,7vw,120px);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:min(600px,86vw);padding-bottom:4vh}
+.dlt-t1{font-family:'Black Ops One','Chakra Petch',system-ui,sans-serif;font-weight:400;font-size:clamp(52px,8.6vw,128px);line-height:.86;letter-spacing:.01em;color:#ebe4d6;margin:0;text-shadow:0 3px 0 #6b0d0d,0 7px 0 rgba(0,0,0,.5),0 0 50px rgba(255,60,40,.22)}
+.dlt-t2{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;font-size:clamp(24px,3.6vw,54px);letter-spacing:.46em;line-height:1;color:#ff3b2f;margin:.28em 0 0 .08em;text-shadow:0 0 6px rgba(255,60,40,.95),0 0 22px rgba(255,30,20,.75),0 0 60px rgba(255,20,10,.45);animation:dltflick 7s infinite}
+@keyframes dltflick{0%,17%,21%,23%,61%,64%,100%{opacity:1}19%,22%,62.5%{opacity:.3}}
+.dlt-tag{margin:22px 0 34px;font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:#cfc7bb;max-width:28em}
+.dlt-menu{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.dlt-item{appearance:none;background:transparent;cursor:pointer;font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;font-size:clamp(20px,1.9vw,28px);letter-spacing:.09em;text-transform:uppercase;color:#cfc8bc;padding:7px 20px 7px 14px;border:2px solid transparent;border-radius:7px;display:flex;align-items:center;gap:10px;min-height:46px;transition:color .12s,border-color .12s,background-color .12s,transform .15s,box-shadow .15s}
+.dlt-item .ch{display:inline-block;width:0;overflow:hidden;color:#ff3b2f;transition:width .15s}
+.dlt-item.sel{color:#fff;border-color:rgba(255,72,52,.9);background:rgba(110,8,8,.42);box-shadow:0 0 24px rgba(255,40,30,.3),inset 0 0 14px rgba(255,40,30,.16);transform:translateX(8px)}
+.dlt-item.sel .ch{width:16px}
+.dlt-item:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.dlt-item small{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;letter-spacing:0;text-transform:none;color:#9e968b;font-weight:600;margin-left:6px}
+.dlt-best{position:absolute;left:clamp(20px,7vw,120px);bottom:clamp(16px,4.5vh,40px);display:flex;gap:30px;font-size:13px;color:#a39b90}
+.dlt-best strong{display:block;font-family:'JetBrains Mono',monospace;font-size:19px;color:#f1ece4;font-weight:700}
+.dlt-hint{position:absolute;right:clamp(16px,3vw,44px);bottom:clamp(16px,4.5vh,40px);font-size:13px;color:#a39b90}
+.dlt-kbd{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1;padding:4px 6px;border:1px solid rgba(255,255,255,.32);border-bottom-width:2px;border-radius:5px;margin:0 2px;color:#f1ece4;background:rgba(255,255,255,.06)}
+.dlt-sound{position:absolute;top:clamp(14px,3vh,30px);right:clamp(14px,3vw,40px);appearance:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,9,14,.55);color:#f1ece4;font:600 14px 'Plus Jakarta Sans',system-ui,sans-serif}
+.dlt-sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dlt-panel{position:absolute;right:clamp(16px,3vw,60px);top:calc(50% + 26px);transform:translateY(-50%);width:min(410px,33vw);max-height:84vh;overflow:auto;pointer-events:auto;background:rgba(9,8,13,.9);border:1px solid rgba(255,255,255,.14);border-top:3px solid #ff3b2f;border-radius:12px;padding:22px 24px 20px;box-shadow:0 24px 70px rgba(0,0,0,.6);backdrop-filter:blur(8px);animation:dltin .2s ease-out}
+@keyframes dltin{from{opacity:0;transform:translate(16px,-50%)}}
+.dlt-panel h2{font-family:'Chakra Petch',system-ui,sans-serif;font-weight:700;font-size:24px;letter-spacing:.05em;text-transform:uppercase;margin:0 0 14px;color:#fff}
+.dlt-keys{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-items:center;font-size:14px;color:#ddd5c9;margin:0 0 16px}
+.dlt-keys dt{white-space:nowrap;text-align:right}
+.dlt-keys dd{margin:0}
+.dlt-tips{margin:0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.1);list-style:none;display:grid;gap:10px;font-size:14px;line-height:1.45;color:#cfc7bb}
+.dlt-tips b{color:#fff}
+.dlt-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.dlt-close{appearance:none;cursor:pointer;margin-top:18px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f1ece4;font:700 14px 'Chakra Petch',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.dlt-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dlt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:14px;color:#ddd5c9}
+@media (max-width:1150px){.dlt-panel{width:min(410px,46vw)}}
+@media (max-width:720px){
+.dlt-shade{background:linear-gradient(180deg,rgba(5,4,9,.82) 0%,rgba(5,4,9,.4) 46%,rgba(5,4,9,.85) 100%)}
+.dlt-col{left:20px;right:20px;width:auto;justify-content:flex-start;padding-top:11vh}
+.dlt-tag{margin:16px 0 22px}
+.dlt-hint{display:none}
+.dlt-best{gap:20px}
+.dlt-panel{left:12px;right:12px;width:auto;top:auto;max-width:none;bottom:12px;transform:none;max-height:72vh;animation:none}
+.dlt-keys{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.dlt-t2,.dlt-rain,.dlt-glow{animation:none}}
+`;
 function F({ bestStats: e, muted: t, onStart: n, onToggleMute: r, quality: q0, onQuality: q1 }) {
-  return (0, M.jsxs)(`div`, {
-    className: `absolute inset-0 z-10 flex flex-col justify-between p-6 md:p-10 pointer-events-none overflow-hidden`,
+  let items = [
+      [`start`, `Start Run`],
+      [`how`, `How to Play`],
+      [`settings`, `Settings`],
+    ],
+    [sel, setSel] = (0, h.useState)(0),
+    [panel, setPanel] = (0, h.useState)(null),
+    act = (k) => (k === `start` ? n() : setPanel((p) => (p === k ? null : k)));
+  (0, h.useEffect)(() => {
+    let f = (ev) => {
+      let c = ev.code;
+      if (c === `ArrowDown` || c === `KeyS`) (ev.preventDefault(), setSel((s) => (s + 1) % items.length));
+      else if (c === `ArrowUp` || c === `KeyW`) (ev.preventDefault(), setSel((s) => (s + items.length - 1) % items.length));
+      else if (c === `Enter` || c === `Space`) (ev.preventDefault(), setSel((s) => (act(items[s][0]), s)));
+      else if (c === `Escape`) setPanel(null);
+    };
+    return (window.addEventListener(`keydown`, f), () => window.removeEventListener(`keydown`, f));
+  }, []);
+  let J = M.jsx,
+    S = M.jsxs,
+    kbd = (k) => J(`span`, { className: `dlt-kbd`, children: k }),
+    keys = [
+      [[`A`, `D`], `Steer left and right`],
+      [[`W`, `S`], `Speed up / slow down`],
+      [[`Mouse`], `Aim. The gun fires on its own when the crosshair is red`],
+      [[`Shift`], `Nitro boost`],
+      [[`1–4`, `Q`], `Switch weapon (or mouse wheel)`],
+      [[`E`], `Drop a mine`],
+      [[`R`], `EMP blast`],
+      [[`Esc`], `Pause`],
+    ],
+    howPanel = S(`div`, {
+      className: `dlt-panel`,
+      role: `dialog`,
+      "aria-label": `How to play`,
+      children: [
+        J(`h2`, { children: `How to Play` }),
+        J(`dl`, { className: `dlt-keys`, children: keys.flatMap(([k, d], i) => [J(`dt`, { children: k.map((x) => kbd(x)) }, `k` + i), J(`dd`, { children: d }, `d` + i)]) }),
+        S(`ul`, {
+          className: `dlt-tips`,
+          children: [
+            S(`li`, { children: [J(`span`, { className: `dlt-dot`, style: { background: `#ff3030` } }), J(`b`, { children: `Red crosshair` }), ` means you are on a zombie in range and shooting. Grey means it is too far.`] }),
+            S(`li`, { children: [J(`span`, { className: `dlt-dot`, style: { background: `#ffb020` } }), J(`b`, { children: `The plow` }), ` on your bumper kills any zombie you drive into.`] }),
+            S(`li`, { children: [J(`span`, { className: `dlt-dot`, style: { background: `#b48cff` } }), J(`b`, { children: `Each storm ends with a boss.` }), ` Point anywhere on its body to shoot it, then spend scrap in the garage.`] }),
+          ],
+        }),
+        J(`button`, { type: `button`, className: `dlt-close`, onClick: () => setPanel(null), children: `Back` }),
+      ],
+    }),
+    setPanelEl = S(`div`, {
+      className: `dlt-panel`,
+      role: `dialog`,
+      "aria-label": `Settings`,
+      children: [
+        J(`h2`, { children: `Settings` }),
+        J(DL_QualityPicker, { value: q0, onChange: q1, compact: !1 }),
+        S(`div`, {
+          className: `dlt-row`,
+          children: [J(`span`, { children: `Sound` }), J(`button`, { type: `button`, className: `dlt-close`, style: { marginTop: 0 }, onClick: r, children: t ? `Off` : `On` })],
+        }),
+        J(`button`, { type: `button`, className: `dlt-close`, onClick: () => setPanel(null), children: `Back` }),
+      ],
+    });
+  return S(`div`, {
+    className: `dlt`,
     children: [
-      (0, M.jsx)(`div`, {
-        className: `absolute inset-0`,
-        style: {
-          background: `radial-gradient(ellipse 62% 58% at 50% 46%, rgba(6,4,10,0.7) 0%, rgba(8,5,12,0.35) 60%, rgba(4,4,9,0.1) 100%), linear-gradient(180deg, rgba(5,4,9,0.6) 0%, rgba(5,4,9,0) 26%, rgba(5,4,9,0) 70%, rgba(5,4,9,0.7) 100%)`,
-        },
+      J(`style`, { children: DL_TITLE_CSS }),
+      J(`div`, { className: `dlt-night` }),
+      J(`div`, { className: `dlt-glow` }),
+      J(`div`, { className: `dlt-shade` }),
+      J(`div`, { className: `dlt-rain` }),
+      S(`button`, {
+        type: `button`,
+        className: `dlt-sound`,
+        onClick: r,
+        "aria-label": t ? `Turn sound on` : `Turn sound off`,
+        children: [t ? J(D, { className: `w-4 h-4` }) : J(E, { className: `w-4 h-4` }), t ? `Sound off` : `Sound on`],
       }),
-      (0, M.jsxs)(`div`, {
-        className: `relative z-10 flex items-center justify-between gap-4`,
+      S(`div`, {
+        className: `dlt-col`,
         children: [
-          (0, M.jsxs)(`div`, {
-            className: `flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-red-400 uppercase`,
-            children: [
-              (0, M.jsx)(`span`, { children: `Quarantine Route 07` }),
-              (0, M.jsx)(`span`, {
-                "aria-hidden": `true`,
-                className: `text-red-800`,
-                children: `/`,
-              }),
-              (0, M.jsx)(`span`, {
-                className: `text-slate-300`,
-                children: `Storm Outbreak Protocol`,
-              }),
-            ],
-          }),
-          (0, M.jsxs)(`button`, {
-            type: `button`,
-            onClick: r,
-            "aria-label": t ? `Unmute audio` : `Mute audio`,
-            className: `pointer-events-auto flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#0b0a12]/90 border border-red-500/30 text-slate-200 hover:text-white hover:border-red-400 transition-colors text-sm font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-red-400`,
-            children: [
-              t
-                ? (0, M.jsx)(D, { className: `w-4 h-4` })
-                : (0, M.jsx)(E, { className: `w-4 h-4` }),
-              (0, M.jsx)(`span`, {
-                className: `whitespace-nowrap`,
-                children: t ? `Sound Off` : `Sound On`,
-              }),
-            ],
+          J(`h1`, { className: `dlt-t1`, children: `DEADLIGHT` }),
+          J(`div`, { className: `dlt-t2`, children: `HIGHWAY` }),
+          J(`p`, { className: `dlt-tag`, children: `Drive into the storm. Gun down the horde, crush what gets close, and outlast the beast waiting at the end of every storm.` }),
+          J(`nav`, {
+            className: `dlt-menu`,
+            children: items.map(([k, label], i) =>
+              S(
+                `button`,
+                {
+                  type: `button`,
+                  className: `dlt-item` + (i === sel ? ` sel` : ``),
+                  onMouseEnter: () => setSel(i),
+                  onFocus: () => setSel(i),
+                  onClick: () => (setSel(i), act(k)),
+                  children: [J(`span`, { className: `ch`, children: `▸` }), label, k === `settings` ? J(`small`, { children: (q0 || `medium`).replace(/^./, (c) => c.toUpperCase()) + ` graphics` }) : null],
+                },
+                k,
+              ),
+            ),
           }),
         ],
       }),
-      (0, M.jsxs)(`div`, {
-        className: `relative z-10 w-full max-w-2xl mx-auto my-auto flex flex-col items-center text-center`,
+      S(`div`, {
+        className: `dlt-best`,
         children: [
-          (0, M.jsxs)(`svg`, {
-            viewBox: `0 0 600 176`,
-            className: `w-full max-w-[560px] h-auto mb-3 drop-shadow-[0_12px_30px_rgba(0,0,0,0.95)]`,
-            role: `img`,
-            "aria-label": `Deadlight Highway`,
-            children: [
-              (0, M.jsxs)(`defs`, {
-                children: [
-                  (0, M.jsxs)(`linearGradient`, {
-                    id: `bloodTitleGrad`,
-                    x1: `0`,
-                    y1: `0`,
-                    x2: `0`,
-                    y2: `1`,
-                    children: [
-                      (0, M.jsx)(`stop`, {
-                        offset: `0%`,
-                        stopColor: `#fef2f2`,
-                      }),
-                      (0, M.jsx)(`stop`, {
-                        offset: `68%`,
-                        stopColor: `#cbd5e1`,
-                      }),
-                      (0, M.jsx)(`stop`, {
-                        offset: `100%`,
-                        stopColor: `#94a3b8`,
-                      }),
-                    ],
-                  }),
-                  (0, M.jsxs)(`linearGradient`, {
-                    id: `crimsonGrad`,
-                    x1: `0`,
-                    y1: `0`,
-                    x2: `1`,
-                    y2: `1`,
-                    children: [
-                      (0, M.jsx)(`stop`, {
-                        offset: `0%`,
-                        stopColor: `#ef4444`,
-                      }),
-                      (0, M.jsx)(`stop`, {
-                        offset: `58%`,
-                        stopColor: `#dc2626`,
-                      }),
-                      (0, M.jsx)(`stop`, {
-                        offset: `100%`,
-                        stopColor: `#7f1d1d`,
-                      }),
-                    ],
-                  }),
-                  (0, M.jsxs)(`linearGradient`, {
-                    id: `eclipseBoltGrad`,
-                    x1: `0`,
-                    y1: `0`,
-                    x2: `1`,
-                    y2: `1`,
-                    children: [
-                      (0, M.jsx)(`stop`, {
-                        offset: `0%`,
-                        stopColor: `#fef08a`,
-                      }),
-                      (0, M.jsx)(`stop`, {
-                        offset: `50%`,
-                        stopColor: `#f59e0b`,
-                      }),
-                      (0, M.jsx)(`stop`, {
-                        offset: `100%`,
-                        stopColor: `#ef4444`,
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-              (0, M.jsx)(`polygon`, {
-                points: `306,8 287,36 299,36 291,62 317,28 304,28`,
-                fill: `url(#eclipseBoltGrad)`,
-              }),
-              (0, M.jsx)(`line`, {
-                x1: `90`,
-                y1: `34`,
-                x2: `262`,
-                y2: `34`,
-                stroke: `#7f1d1d`,
-                strokeWidth: `1.5`,
-                opacity: `0.7`,
-              }),
-              (0, M.jsx)(`line`, {
-                x1: `338`,
-                y1: `34`,
-                x2: `510`,
-                y2: `34`,
-                stroke: `#7f1d1d`,
-                strokeWidth: `1.5`,
-                opacity: `0.7`,
-              }),
-              (0, M.jsx)(`text`, {
-                x: `300`,
-                y: `112`,
-                textAnchor: `middle`,
-                fill: `url(#bloodTitleGrad)`,
-                fontFamily: `Chakra Petch, sans-serif`,
-                fontWeight: `700`,
-                fontSize: `60`,
-                letterSpacing: `4`,
-                children: `DEADLIGHT`,
-              }),
-              (0, M.jsx)(`text`, {
-                x: `300`,
-                y: `158`,
-                textAnchor: `middle`,
-                fill: `url(#crimsonGrad)`,
-                fontFamily: `Chakra Petch, sans-serif`,
-                fontWeight: `700`,
-                fontSize: `40`,
-                letterSpacing: `10`,
-                children: `HIGHWAY`,
-              }),
-            ],
-          }),
-          (0, M.jsx)(`p`, {
-            className: `text-slate-200 text-base md:text-lg leading-relaxed max-w-lg mb-6 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]`,
-            children: `Drive from Pine Valley through desert, snow and a dead city as day turns to night. When lightning splits the sky, aim at the horde, survive the storm boss, then upgrade your rig in the garage.`,
-          }),
-          (0, M.jsxs)(`div`, {
-            className: `w-full grid grid-cols-1 sm:grid-cols-3 gap-5 py-4 border-y border-red-500/25 mb-6 text-center`,
-            children: [
-              (0, M.jsxs)(`div`, {
-                className: `flex flex-col items-center`,
-                children: [
-                  (0, M.jsxs)(`div`, {
-                    className: `flex items-center justify-center gap-1.5 text-sm font-semibold text-amber-300 mb-1`,
-                    children: [
-                      (0, M.jsx)(v, { className: `w-4 h-4 shrink-0` }),
-                      (0, M.jsx)(`span`, { children: `4 Weapons + Gadgets` }),
-                    ],
-                  }),
-                  (0, M.jsx)(`p`, {
-                    className: `text-xs text-slate-300 leading-relaxed max-w-[200px]`,
-                    children: `Turret, shotgun, rockets and flamethrower. Lob mines (E) and fire EMP blasts (R).`,
-                  }),
-                ],
-              }),
-              (0, M.jsxs)(`div`, {
-                className: `flex flex-col items-center`,
-                children: [
-                  (0, M.jsxs)(`div`, {
-                    className: `flex items-center justify-center gap-1.5 text-sm font-semibold text-red-400 mb-1`,
-                    children: [
-                      (0, M.jsx)(O, { className: `w-4 h-4 shrink-0` }),
-                      (0, M.jsx)(`span`, {
-                        children: `Horror Lightning Storms`,
-                      }),
-                    ],
-                  }),
-                  (0, M.jsx)(`p`, {
-                    className: `text-xs text-slate-300 leading-relaxed max-w-[200px]`,
-                    children: `Spitters, bloaters, car-climbers and a boss at the end of every storm: Juggernaut, Broodmother or Stormcaller.`,
-                  }),
-                ],
-              }),
-              (0, M.jsxs)(`div`, {
-                className: `flex flex-col items-center`,
-                children: [
-                  (0, M.jsxs)(`div`, {
-                    className: `flex items-center justify-center gap-1.5 text-sm font-semibold text-sky-300 mb-1`,
-                    children: [
-                      (0, M.jsx)(C, { className: `w-4 h-4 shrink-0` }),
-                      (0, M.jsx)(`span`, { children: `Garage Upgrades` }),
-                    ],
-                  }),
-                  (0, M.jsx)(`p`, {
-                    className: `text-xs text-slate-300 leading-relaxed max-w-[200px]`,
-                    children: `Spend scrap on armor, turret, nitro and ram plating between storms.`,
-                  }),
-                ],
-              }),
-            ],
-          }),
-          e.bestScore > 0 &&
-            (0, M.jsxs)(`div`, {
-              className: `flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-slate-300 font-mono-tabular mb-6`,
-              children: [
-                (0, M.jsxs)(`span`, {
-                  children: [`Best Score `, e.bestScore.toLocaleString()],
-                }),
-                (0, M.jsx)(`span`, {
-                  "aria-hidden": `true`,
-                  className: `text-red-700`,
-                  children: `·`,
-                }),
-                (0, M.jsxs)(`span`, {
-                  children: [e.bestKills, ` Zombies Cleared`],
-                }),
-                (0, M.jsx)(`span`, {
-                  "aria-hidden": `true`,
-                  className: `text-red-700`,
-                  children: `·`,
-                }),
-                (0, M.jsxs)(`span`, {
-                  children: [e.bestDistanceKm.toFixed(2), ` km`],
-                }),
-              ],
-            }),
-          (0, M.jsx)(`div`, {
-            className: `flex items-center justify-center`,
-            children: (0, M.jsx)(`button`, {
-              type: `button`,
-              onClick: n,
-              className: `pointer-events-auto font-display font-bold text-lg tracking-wider px-10 py-3.5 rounded-lg bg-red-600 hover:bg-red-500 active:scale-[0.98] text-white border border-red-300/30 transition-all shadow-[0_6px_24px_rgba(220,38,38,0.45)] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white`,
-              children: `Enter Highway`,
-            }),
-          }),
-          (0, M.jsx)(`div`, {
-            style: { width: `100%`, maxWidth: 360, marginTop: 18 },
-            children: (0, M.jsx)(DL_QualityPicker, { value: q0, onChange: q1, compact: !1 }),
-          }),
+          S(`div`, { children: [`Best score`, J(`strong`, { children: (e.bestScore || 0).toLocaleString() })] }),
+          S(`div`, { children: [`Best distance`, J(`strong`, { children: (e.bestDistanceKm || 0).toFixed(1) + ` km` })] }),
+          S(`div`, { children: [`Most kills`, J(`strong`, { children: e.bestKills || 0 })] }),
         ],
       }),
-      (0, M.jsx)(`div`, {
-        className: `relative z-10 text-center text-xs md:text-sm text-slate-300 font-medium tracking-wide`,
-        children: `A / D Steer · W / S Speed · Aim to Auto-Shoot · Click / Space Fire · 1–4 / Q Weapons · E Mine · R EMP · Shift Boost · Esc Pause`,
-      }),
+      panel ? null : S(`div`, { className: `dlt-hint`, children: [kbd(`↑`), kbd(`↓`), ` choose  `, kbd(`Enter`), ` select`] }),
+      panel === `how` ? howPanel : panel === `settings` ? setPanelEl : null,
     ],
   });
 }

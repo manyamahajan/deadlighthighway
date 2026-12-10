@@ -69,7 +69,7 @@
       return;
     }
     (t !== `Enter` && t !== `Space`) ||
-      (this.phase !== `title` && this.phase !== `gameover`) ||
+      this.phase !== `gameover` ||
       (e.preventDefault(), this.startNewRun());
   };
   handleKeyUp = (e) => {
