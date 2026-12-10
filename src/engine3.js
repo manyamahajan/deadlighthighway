@@ -350,7 +350,8 @@
       o =
         (this.keys.has(`ShiftLeft`) || this.keys.has(`ShiftRight`)) &&
         this.boost > 4,
-      s = (!!r - +!!n) * 16;
+      td = this.touchDrive,
+      s = td ? G.clamp(td.x * 1.15, -1, 1) * 16 : (!!r - +!!n) * 16;
     this.slipTimer > 0
       ? ((this.slipTimer -= e),
         (this.carVx = G.damp(this.carVx, s * 0.35 + this.slipDir * 9 * Math.sin(this.slipTimer * 5), 2.2, e)))
@@ -358,12 +359,12 @@
     let c0 = this.carX;
     ((this.carX = G.clamp(this.carX + this.carVx * e, -Rd, Rd)),
       Math.abs(this.carX - c0) < 1e-4 && Math.abs(this.carVx) > 4 && (this.carVx *= 0.5));
-    let c = o && !a;
+    let c = o && !a && !(td && td.y < -0.3);
     ((this.boost = c
       ? Math.max(0, this.boost - 26 * e)
       : Math.min(this.maxBoost, this.boost + 10 * (1 + this.upg.nitro * 0.2) * e)),
       (this.dayTime = (this.dayTime + e / 180) % 1));
-    let l = c ? 65 + this.upg.nitro * 3 : i ? 50 : a ? 22 : 38;
+    let l = c ? 65 + this.upg.nitro * 3 : td && (td.x || td.y) ? (td.y >= 0 ? 38 + 14 * td.y : td.y < -0.85 ? 0 : 38 * (1 + td.y)) : i ? 50 : a ? 22 : 38;
     if (
       ((this.forwardSpeed = G.damp(this.forwardSpeed, l, 5.5, e)),
       this.ramShieldTimer > 0 &&
@@ -618,6 +619,12 @@
     }
   }
   updateTurretAim(e, t) {
+    let ta = this.touchAim;
+    if (ta && (ta.x || ta.y)) {
+      let m = Math.hypot(ta.x, ta.y),
+        k = (1.6 * Math.pow(m, 1.7)) / Math.max(m, 1e-3);
+      ((this.pointerNDC.x = G.clamp(this.pointerNDC.x + ta.x * k * e, -0.96, 0.96)), (this.pointerNDC.y = G.clamp(this.pointerNDC.y + ta.y * k * e, -0.8, 0.85)), (this.hasPointerMoved = !0));
+    }
     if (this.hasPointerMoved) {
       this.raycaster.setFromCamera(this.pointerNDC, this.camera);
       let e = this.raycaster.ray.intersectPlane(this.aimPlane, this._vecA);
@@ -649,7 +656,7 @@
       aim = this.hasPointerMoved ? this.pointerNDC : this._aimNDC.set(0, 0).copy(this._vecC.set(this.carX, 1.1, -30).project(this.camera)),
       px = ((aim.x + 1) / 2) * W,
       py = ((1 - aim.y) / 2) * H,
-      R = 24;
+      R = this.touchMode ? 46 : 24;
     this.aimRadius = 2;
     for (let e of this.zombies) e.rig.lockRing.visible = !1;
     let climber = this.zombies.find((e) => e.attached >= 0);

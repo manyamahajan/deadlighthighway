@@ -25,6 +25,14 @@ Open `index.html` in a browser. Everything is in that one file, so no install or
 
 The graphics quality setting is on the title screen and the pause menu.
 
+### On iPad and phones
+
+Touch controls appear on their own on touch screens.
+
+- **Left stick:** push up to speed up, pull down to slow down (all the way down stops the car), and push sideways to steer.
+- **Right stick:** moves the crosshair. The gun fires on its own when the crosshair is red. You can also tap the road to put the crosshair there.
+- **Buttons beside the right stick:** Boost (hold, the fill shows your nitro), weapon switch (shows the current weapon and ammo), Mine and EMP.
+
 ## Features
 
 - Bloom and glow, wet roads with reflections, rain on the screen, speed lines and camera shake.
