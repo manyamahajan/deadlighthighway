@@ -41,7 +41,7 @@ function yf() {
       t.current?.closeShop();
     }, []);
   return (0, M.jsxs)(`main`, {
-    className: `relative w-screen h-screen overflow-hidden bg-[#0b0f19]`,
+    className: `fixed inset-0 overflow-hidden bg-[#0b0f19]`,
     children: [
       (0, M.jsx)(`div`, {
         ref: e,
