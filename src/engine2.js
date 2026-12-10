@@ -79,6 +79,8 @@
     (this.keys.clear(), (this.pointerDown = !1));
   };
   handlePointerMove = (e) => {
+    if (e.target && e.target.closest && e.target.closest(`[data-touchui]`)) return;
+    if (e.pointerType === `touch` && !(e.target === this.renderer.domElement)) return;
     let t = this.renderer.domElement.getBoundingClientRect();
     t.width <= 0 ||
       t.height <= 0 ||
@@ -88,6 +90,7 @@
   };
   handlePointerDown = (e) => {
     if (e.button !== 0) return;
+    e.pointerType === `touch` && this.phase === `playing` && this.handlePointerMove(e);
     let t = e.target;
     (t && t.closest(`button`)) ||
       (this.audio.unlock(), (this.pointerDown = !0));
@@ -184,6 +187,18 @@
     (this.audio.toggleMute(), this.emitHud(!0));
   }
   triggerMobileAction(e, t) {
+    if (e === `drive`) {
+      (this.touchDrive = t), t && this.audio.unlock();
+      return;
+    }
+    if (e === `aim`) {
+      ((this.touchAim = t), t && !this.hasPointerMoved && this._aimNDC && (this.pointerNDC.copy(this._aimNDC), (this.hasPointerMoved = !0)));
+      return;
+    }
+    if (e === `touchmode`) {
+      this.touchMode = !!t;
+      return;
+    }
     if (e === `weapon`) {
       t && this.cycleWeapon(1);
       return;

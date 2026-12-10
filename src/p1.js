@@ -14632,13 +14632,13 @@ function N({ hud: e, onPause: t, onToggleMute: n, onMobileAction: r }) {
           }),
         }),
       (0, M.jsxs)(`div`, {
-        className: `flex items-start justify-between p-4 md:p-5 gap-4`,
+        className: `dl-topbar flex items-start justify-between p-4 md:p-5 gap-4`,
         children: [
           (0, M.jsxs)(`div`, {
             className: `flex flex-col gap-2`,
             children: [
               (0, M.jsxs)(`div`, {
-                className: `bg-[#0b0f19]/88 border border-white/12 rounded-lg px-4 py-3 min-w-[240px] shadow-md`,
+                className: `dl-left bg-[#0b0f19]/88 border border-white/12 rounded-lg px-4 py-3 min-w-[240px] shadow-md`,
                 children: [
                   (0, M.jsxs)(`div`, {
                     className: `flex items-center justify-between gap-3 mb-2.5`,
@@ -14780,10 +14780,10 @@ function N({ hud: e, onPause: t, onToggleMute: n, onMobileAction: r }) {
             ],
           }),
           (0, M.jsxs)(`div`, {
-            className: `flex items-start gap-2.5`,
+            className: `dl-right flex items-start gap-2.5`,
             children: [
               (0, M.jsxs)(`div`, {
-                className: `bg-[#0b0f19]/88 border border-white/12 rounded-lg px-4 py-2.5 text-right shadow-md`,
+                className: `dl-score bg-[#0b0f19]/88 border border-white/12 rounded-lg px-4 py-2.5 text-right shadow-md`,
                 children: [
                   (0, M.jsx)(`div`, {
                     className: `font-display font-bold text-2xl leading-none text-white font-mono-tabular`,
@@ -14855,7 +14855,7 @@ function N({ hud: e, onPause: t, onToggleMute: n, onMobileAction: r }) {
       (0, M.jsx)(DL_WeaponBar, { hud: e }),
       e.banner !== `none` &&
         (0, M.jsx)(`div`, {
-          className: `absolute bottom-20 md:bottom-7 left-1/2 -translate-x-1/2 pointer-events-none transition-opacity duration-200`,
+          className: `dl-banner-touch absolute bottom-20 md:bottom-7 left-1/2 -translate-x-1/2 pointer-events-none transition-opacity duration-200`,
           style: { opacity: e.bannerAlpha },
           children: (0, M.jsx)(`div`, {
             className: `px-5 py-2.5 rounded-lg border shadow-lg text-center ${DL_bannerClass(e.banner)}`,
@@ -14866,7 +14866,7 @@ function N({ hud: e, onPause: t, onToggleMute: n, onMobileAction: r }) {
           }),
         }),
       (0, M.jsxs)(`div`, {
-        className: `absolute bottom-4 right-4 md:bottom-5 md:right-5 bg-[#0b0f19]/88 border border-white/12 rounded-lg px-4 py-2.5 min-w-[165px] shadow-md`,
+        className: `dl-hide-touch absolute bottom-4 right-4 md:bottom-5 md:right-5 bg-[#0b0f19]/88 border border-white/12 rounded-lg px-4 py-2.5 min-w-[165px] shadow-md`,
         children: [
           (0, M.jsxs)(`div`, {
             className: `flex items-baseline justify-between gap-3`,
@@ -14911,61 +14911,7 @@ function N({ hud: e, onPause: t, onToggleMute: n, onMobileAction: r }) {
           }),
         ],
       }),
-      (0, M.jsxs)(`div`, {
-        className: `md:hidden absolute bottom-4 left-4 flex items-center gap-2 pointer-events-auto`,
-        children: [
-          (0, M.jsx)(`button`, {
-            type: `button`,
-            onPointerDown: () => r(`left`, !0),
-            onPointerUp: () => r(`left`, !1),
-            onPointerLeave: () => r(`left`, !1),
-            className: `w-12 h-12 rounded-lg bg-[#0b0f19]/88 border border-white/20 text-white font-bold text-lg active:bg-amber-500 active:text-slate-950`,
-            children: `◀`,
-          }),
-          (0, M.jsx)(`button`, {
-            type: `button`,
-            onPointerDown: () => r(`right`, !0),
-            onPointerUp: () => r(`right`, !1),
-            onPointerLeave: () => r(`right`, !1),
-            className: `w-12 h-12 rounded-lg bg-[#0b0f19]/88 border border-white/20 text-white font-bold text-lg active:bg-amber-500 active:text-slate-950`,
-            children: `▶`,
-          }),
-          (0, M.jsx)(`button`, {
-            type: `button`,
-            onPointerDown: () => r(`shoot`, !0),
-            onPointerUp: () => r(`shoot`, !1),
-            onPointerLeave: () => r(`shoot`, !1),
-            className: `px-4 h-12 rounded-lg bg-red-600/90 border border-red-400/50 text-white font-display font-bold text-sm`,
-            children: `Fire`,
-          }),
-          (0, M.jsx)(`button`, {
-            type: `button`,
-            onPointerDown: () => r(`boost`, !0),
-            onPointerUp: () => r(`boost`, !1),
-            onPointerLeave: () => r(`boost`, !1),
-            className: `px-3.5 h-12 rounded-lg bg-sky-600/90 border border-sky-400/50 text-white font-display font-bold text-sm`,
-            children: `Boost`,
-          }),
-          (0, M.jsx)(`button`, {
-            type: `button`,
-            onPointerDown: () => r(`weapon`, !0),
-            className: `px-3 h-12 rounded-lg bg-[#0b0f19]/88 border border-white/20 text-white font-display font-bold text-sm`,
-            children: `Wpn`,
-          }),
-          (0, M.jsx)(`button`, {
-            type: `button`,
-            onPointerDown: () => r(`mine`, !0),
-            className: `px-3 h-12 rounded-lg bg-[#0b0f19]/88 border border-white/20 text-white font-display font-bold text-sm`,
-            children: `Mine`,
-          }),
-          (0, M.jsx)(`button`, {
-            type: `button`,
-            onPointerDown: () => r(`emp`, !0),
-            className: `px-3 h-12 rounded-lg bg-[#0b0f19]/88 border border-white/20 text-white font-display font-bold text-sm`,
-            children: `EMP`,
-          }),
-        ],
-      }),
+      (0, M.jsx)(DL_TouchControls, { hud: e, onAction: r }),
     ],
   });
 }
@@ -15345,10 +15291,158 @@ function DL_QualityPicker({ value: e, onChange: t, compact: n }) {
     ],
   });
 }
+var DL_TOUCH_CSS = `
+.dlj{position:absolute;inset:0;pointer-events:none;z-index:20;--stk:clamp(124px,19vmin,176px);--pad:max(18px,env(safe-area-inset-left));--padr:max(18px,env(safe-area-inset-right));--padb:max(18px,env(safe-area-inset-bottom))}
+.dlj-base{position:absolute;bottom:var(--padb);width:var(--stk);height:var(--stk);border-radius:50%;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(circle,rgba(8,10,18,.18) 0%,rgba(8,10,18,.55) 100%);border:2px solid rgba(255,255,255,.3);box-shadow:inset 0 0 22px rgba(0,0,0,.55),0 6px 20px rgba(0,0,0,.35)}
+.dlj-drive{left:var(--pad)}
+.dlj-aim{right:var(--padr)}
+.dlj-knob{position:absolute;width:44%;height:44%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.28),rgba(255,255,255,0) 60%),#1a1f2d;border:2.5px solid rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(0,0,0,.55);transition:left .12s ease-out,top .12s ease-out}
+.dlj-base.on .dlj-knob{transition:none}
+.dlj-drive.on{border-color:rgba(255,176,32,.7)}
+.dlj-drive.on .dlj-knob{border-color:#ffb020;box-shadow:0 0 20px rgba(255,176,32,.65)}
+.dlj-aim{border-color:rgba(255,80,60,.45)}
+.dlj-aim.on{border-color:rgba(255,80,60,.85)}
+.dlj-aim .dlj-knob{border-color:#ff4a3a}
+.dlj-aim.on .dlj-knob{box-shadow:0 0 20px rgba(255,60,40,.7)}
+.dlj-lbl{position:absolute;font:700 11px/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.8);text-shadow:0 1px 3px #000;pointer-events:none}
+.dlj-t{top:9%;left:50%;transform:translateX(-50%)}.dlj-b{bottom:9%;left:50%;transform:translateX(-50%)}
+.dlj-l{left:8%;top:50%;transform:translateY(-50%)}.dlj-r{right:8%;top:50%;transform:translateY(-50%)}
+.dlj-xh{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-50%);border:2px solid rgba(255,90,70,.55);border-radius:50%;pointer-events:none}
+.dlj-xh::before,.dlj-xh::after{content:'';position:absolute;background:rgba(255,90,70,.55)}
+.dlj-xh::before{left:50%;top:-30%;width:2px;height:160%;margin-left:-1px}.dlj-xh::after{top:50%;left:-30%;height:2px;width:160%;margin-top:-1px}
+.dlj-btns{position:absolute;right:calc(var(--padr) + var(--stk) + 14px);bottom:var(--padb);display:grid;grid-template-columns:repeat(2,60px);gap:10px;pointer-events:auto}
+.dlj-btn{position:relative;width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(10,12,20,.72);color:#fff;font:700 11px/1.05 'Chakra Petch',system-ui,sans-serif;letter-spacing:.05em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 12px rgba(0,0,0,.4);overflow:hidden;cursor:pointer}
+.dlj-btn small{font:600 10px/1 'JetBrains Mono',monospace;color:#cbd5e1;letter-spacing:0}
+.dlj-btn:active,.dlj-btn.on{transform:scale(.94)}
+.dlj-btn[disabled]{opacity:.45}
+.dlj-boost{border-color:rgba(56,189,248,.8);background:conic-gradient(rgba(56,189,248,.55) var(--p),rgba(10,12,20,.72) 0)}
+.dlj-boost.on{box-shadow:0 0 20px rgba(56,189,248,.7)}
+.dlj-wpn{border-color:rgba(245,158,11,.75)}
+.dlj-mine{border-color:rgba(250,204,21,.6)}
+.dlj-emp{border-color:rgba(167,139,250,.75)}
+.dl-touch .dl-hide-touch{display:none!important}
+.dl-touch .dl-banner-touch{bottom:236px!important}
+@media (max-height:500px){.dlj{--stk:clamp(104px,30vh,140px)}.dlj-btns{grid-template-columns:repeat(2,50px);gap:8px}.dlj-btn{width:50px;height:50px;font-size:10px}}
+@media (max-width:620px){.dl-topbar{padding:10px!important;gap:8px!important}.dl-topbar>div:first-child{flex:1 1 auto;min-width:0}.dl-left{min-width:0!important;padding:10px 12px!important}.dl-right{flex-direction:column-reverse;align-items:flex-end;gap:6px!important}.dl-score{padding:6px 10px!important}.dl-score>div:first-child{font-size:18px!important}
+.dlj-btns{right:var(--padr);bottom:calc(var(--padb) + var(--stk) + 12px);grid-template-columns:repeat(4,54px);gap:8px}.dlj-btn{width:54px;height:54px}}
+`;
+function DL_cap(e) {
+  try {
+    e.currentTarget.setPointerCapture(e.pointerId);
+  } catch {}
+}
+function DL_useTouch() {
+  let [t, n] = (0, h.useState)(() => {
+    try {
+      return matchMedia(`(pointer: coarse)`).matches || (navigator.maxTouchPoints > 0 && !matchMedia(`(hover: hover)`).matches);
+    } catch {
+      return !1;
+    }
+  });
+  return (
+    (0, h.useEffect)(() => {
+      let e = (e) => {
+        e.pointerType === `touch` && n(!0);
+      };
+      return (window.addEventListener(`pointerdown`, e, !0), () => window.removeEventListener(`pointerdown`, e, !0));
+    }, []),
+    t
+  );
+}
+function DL_Stick({ kind: e, onAction: t, children: n }) {
+  let r = (0, h.useRef)(null),
+    i = (0, h.useRef)(null),
+    [a, o] = (0, h.useState)({ x: 0, y: 0, on: !1 }),
+    s = (n) => {
+      let a = r.current.getBoundingClientRect(),
+        s = a.width / 2,
+        c = n.clientX - (a.left + s),
+        l = n.clientY - (a.top + s),
+        u = Math.hypot(c, l),
+        d = Math.min(1, u / (s * 0.72)),
+        f = u > 0 ? c / u : 0,
+        p = u > 0 ? l / u : 0;
+      o({ x: f * d, y: p * d, on: !0 });
+      let m = d < 0.14 ? 0 : (d - 0.14) / 0.86;
+      t(e, { x: f * m, y: -p * m });
+    },
+    c = (n) => {
+      i.current === n.pointerId && ((i.current = null), o({ x: 0, y: 0, on: !1 }), t(e, null));
+    };
+  return (0, M.jsxs)(`div`, {
+    ref: r,
+    "data-touchui": `1`,
+    className: `dlj-base dlj-${e}${a.on ? ` on` : ``}`,
+    onPointerDown: (e) => {
+      i.current === null && (e.preventDefault(), (i.current = e.pointerId), DL_cap(e), s(e));
+    },
+    onPointerMove: (e) => {
+      i.current === e.pointerId && s(e);
+    },
+    onPointerUp: c,
+    onPointerCancel: c,
+    onLostPointerCapture: c,
+    onContextMenu: (e) => e.preventDefault(),
+    children: [...n, (0, M.jsx)(`div`, { className: `dlj-knob`, style: { left: `${50 + a.x * 36}%`, top: `${50 + a.y * 36}%` } }, `k`)],
+  });
+}
+function DL_TouchControls({ hud: e, onAction: t }) {
+  let n = DL_useTouch(),
+    [r, i] = (0, h.useState)(!1);
+  if (
+    ((0, h.useEffect)(() => {
+      if (n)
+        return (
+          document.body.classList.add(`dl-touch`),
+          t(`touchmode`, !0),
+          () => {
+            (document.body.classList.remove(`dl-touch`), t(`drive`, null), t(`aim`, null), t(`boost`, !1));
+          }
+        );
+    }, [n]),
+    !n)
+  )
+    return null;
+  let a = M.jsx,
+    o = M.jsxs,
+    s = Math.max(0, Math.min(100, (e.boost / e.maxBoost) * 100)),
+    c = (e.weapons || [])[e.weapon] || { name: `Turret`, ammo: 0, id: `mg` },
+    l = c.id === `mg` ? `GUN` : c.id === `shotgun` ? `SHOTGUN` : c.id === `rocket` ? `ROCKET` : `FLAME`,
+    u = c.id === `flame` ? `${Math.round((c.ammo / (c.max || 1)) * 100)}%` : `${c.ammo}`,
+    d = (n) => (e) => (e.preventDefault(), t(n, !0)),
+    lbl = (e, t) => a(`span`, { className: `dlj-lbl ${e}`, children: t }, e);
+  return o(`div`, {
+    className: `dlj`,
+    children: [
+      a(`style`, { children: DL_TOUCH_CSS }),
+      a(DL_Stick, { kind: `drive`, onAction: t, children: [lbl(`dlj-t`, `GO`), lbl(`dlj-b`, `STOP`), lbl(`dlj-l`, `◀`), lbl(`dlj-r`, `▶`)] }),
+      o(`div`, {
+        className: `dlj-btns`,
+        "data-touchui": `1`,
+        children: [
+          o(`button`, {
+            type: `button`,
+            className: `dlj-btn dlj-boost${r ? ` on` : ``}`,
+            style: { "--p": `${s}%` },
+            onPointerDown: (e) => (e.preventDefault(), DL_cap(e), i(!0), t(`boost`, !0)),
+            onPointerUp: () => (i(!1), t(`boost`, !1)),
+            onPointerCancel: () => (i(!1), t(`boost`, !1)),
+            onContextMenu: (e) => e.preventDefault(),
+            children: [`BOOST`, a(`small`, { children: `${Math.round(s)}%` })],
+          }),
+          o(`button`, { type: `button`, className: `dlj-btn dlj-wpn`, onPointerDown: d(`weapon`), children: [l, a(`small`, { children: u })] }),
+          o(`button`, { type: `button`, className: `dlj-btn dlj-mine`, disabled: !(e.mines > 0), onPointerDown: d(`mine`), children: [`MINE`, a(`small`, { children: `×${e.mines || 0}` })] }),
+          o(`button`, { type: `button`, className: `dlj-btn dlj-emp`, disabled: !(e.emps > 0), onPointerDown: d(`emp`), children: [`EMP`, a(`small`, { children: `×${e.emps || 0}` })] }),
+        ],
+      }),
+      a(DL_Stick, { kind: `aim`, onAction: t, children: [a(`div`, { className: `dlj-xh` }, `x`), lbl(`dlj-b`, `AIM`)] }),
+    ],
+  });
+}
 function DL_WeaponBar({ hud: e, onAction: t }) {
   let n = e.weapons || [];
   return (0, M.jsxs)(`div`, {
-    className: `absolute left-4 bottom-20 md:bottom-5 pointer-events-none`,
+    className: `dl-hide-touch absolute left-4 bottom-20 md:bottom-5 pointer-events-none`,
     style: { display: `flex`, alignItems: `flex-end`, gap: 6 },
     children: [
       ...n.map((t, n) => {
