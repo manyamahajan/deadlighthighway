@@ -15166,7 +15166,7 @@ function F({ bestStats: e, muted: t, onStart: n, onToggleMute: r, quality: q0, o
     keys = [
       [[`A`, `D`], `Steer left and right`],
       [[`W`, `S`], `Speed up / slow down`],
-      [[`Mouse`], `Aim. The gun fires on its own when the crosshair is red`],
+      [[`Mouse`], `Aim (on touch screens, tap or drag on the road). The gun fires on its own when the crosshair is red`],
       [[`Shift`], `Nitro boost`],
       [[`1–4`, `Q`], `Switch weapon (or mouse wheel)`],
       [[`E`], `Drop a mine`],
@@ -15334,7 +15334,7 @@ var DL_TOUCH_CSS = `
 .dlj-xh{position:absolute;left:50%;top:50%;width:46%;height:46%;transform:translate(-50%,-50%);border:2px solid rgba(255,90,70,.55);border-radius:50%;pointer-events:none}
 .dlj-xh::before,.dlj-xh::after{content:'';position:absolute;background:rgba(255,90,70,.55)}
 .dlj-xh::before{left:50%;top:-30%;width:2px;height:160%;margin-left:-1px}.dlj-xh::after{top:50%;left:-30%;height:2px;width:160%;margin-top:-1px}
-.dlj-btns{position:absolute;right:calc(var(--padr) + var(--stk) + 14px);bottom:var(--padb);display:grid;grid-template-columns:repeat(2,60px);gap:10px;pointer-events:auto}
+.dlj-btns{position:absolute;right:var(--padr);bottom:var(--padb);display:grid;grid-template-columns:repeat(2,60px);gap:10px;pointer-events:auto}
 .dlj-btn{position:relative;width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(10,12,20,.72);color:#fff;font:700 11px/1.05 'Chakra Petch',system-ui,sans-serif;letter-spacing:.05em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 12px rgba(0,0,0,.4);overflow:hidden;cursor:pointer}
 .dlj-btn small{font:600 10px/1 'JetBrains Mono',monospace;color:#cbd5e1;letter-spacing:0}
 .dlj-btn:active,.dlj-btn.on{transform:scale(.94)}
@@ -15345,10 +15345,9 @@ var DL_TOUCH_CSS = `
 .dlj-mine{border-color:rgba(250,204,21,.6)}
 .dlj-emp{border-color:rgba(167,139,250,.75)}
 .dl-touch .dl-hide-touch{display:none!important}
-.dl-touch .dl-banner-touch{bottom:236px!important}
+.dl-touch .dl-banner-touch{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 150px)!important}
 @media (max-height:500px){.dlj{--stk:clamp(104px,30vh,140px)}.dlj-btns{grid-template-columns:repeat(2,50px);gap:8px}.dlj-btn{width:50px;height:50px;font-size:10px}}
-@media (max-width:620px){.dl-topbar{padding:10px!important;gap:8px!important}.dl-topbar>div:first-child{flex:1 1 auto;min-width:0}.dl-left{min-width:0!important;padding:10px 12px!important}.dl-right{flex-direction:column-reverse;align-items:flex-end;gap:6px!important}.dl-score{padding:6px 10px!important}.dl-score>div:first-child{font-size:18px!important}
-.dlj-btns{right:var(--padr);bottom:calc(var(--padb) + var(--stk) + 12px);grid-template-columns:repeat(4,54px);gap:8px}.dlj-btn{width:54px;height:54px}}
+@media (max-width:620px){.dl-topbar{padding:10px!important;gap:8px!important}.dl-topbar>div:first-child{flex:1 1 auto;min-width:0}.dl-left{min-width:0!important;padding:10px 12px!important}.dl-right{flex-direction:column-reverse;align-items:flex-end;gap:6px!important}.dl-score{padding:6px 10px!important}.dl-score>div:first-child{font-size:18px!important}}
 `;
 function DL_cap(e) {
   try {
@@ -15459,7 +15458,6 @@ function DL_TouchControls({ hud: e, onAction: t }) {
           o(`button`, { type: `button`, className: `dlj-btn dlj-emp`, disabled: !(e.emps > 0), onPointerDown: d(`emp`), children: [`EMP`, a(`small`, { children: `×${e.emps || 0}` })] }),
         ],
       }),
-      a(DL_Stick, { kind: `aim`, onAction: t, children: [a(`div`, { className: `dlj-xh` }, `x`), lbl(`dlj-b`, `AIM`)] }),
     ],
   });
 }
@@ -49060,7 +49058,7 @@ function yf() {
       t.current?.closeShop();
     }, []);
   return (0, M.jsxs)(`main`, {
-    className: `relative w-screen h-screen overflow-hidden bg-[#0b0f19]`,
+    className: `fixed inset-0 overflow-hidden bg-[#0b0f19]`,
     children: [
       (0, M.jsx)(`div`, {
         ref: e,
